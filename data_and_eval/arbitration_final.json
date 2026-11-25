@@ -1,0 +1,186 @@
+{
+ "2006-01-20": {
+  "field": "prize5_1",
+  "n_fields": 1,
+  "daiduong": 7440,
+  "khiemdoan": 7740,
+  "archives": {
+   "minhngoc": 7440,
+   "xoso": 7740,
+   "daiphat": null
+  },
+  "verdict": "KHONG RO",
+  "votes": 1,
+  "province": "Hải Phòng"
+ },
+ "2006-04-02": {
+  "field": "prize3_2",
+  "n_fields": 1,
+  "daiduong": 3764,
+  "khiemdoan": 30764,
+  "archives": {
+   "minhngoc": 3764,
+   "xoso": 30764,
+   "daiphat": null
+  },
+  "verdict": "KHONG RO",
+  "votes": 1,
+  "province": "Thái Bình"
+ },
+ "2006-06-17": {
+  "field": "special",
+  "n_fields": 27,
+  "daiduong": 10978,
+  "khiemdoan": 79081,
+  "archives": {
+   "minhngoc": 10978,
+   "xoso": 79081,
+   "daiphat": null,
+   "hukhho(2 so cuoi)": 78
+  },
+  "verdict": "daiduong=10978",
+  "votes": 2,
+  "province": "Nam Định"
+ },
+ "2006-09-21": {
+  "field": "special",
+  "n_fields": 27,
+  "daiduong": 62197,
+  "khiemdoan": 537,
+  "archives": {
+   "minhngoc": 62197,
+   "xoso": 537,
+   "daiphat": null,
+   "hukhho(2 so cuoi)": 97
+  },
+  "verdict": "daiduong=62197",
+  "votes": 2,
+  "province": "Hà Nội"
+ },
+ "2009-03-20": {
+  "field": "prize3_6",
+  "n_fields": 1,
+  "daiduong": 5981,
+  "khiemdoan": 50981,
+  "archives": {
+   "minhngoc": 5981,
+   "xoso": 50981,
+   "daiphat": 50981
+  },
+  "verdict": "khiemdoan=50981",
+  "votes": 2,
+  "province": "Hải Phòng"
+ },
+ "2011-03-10": {
+  "field": "prize2_1",
+  "n_fields": 1,
+  "daiduong": 15394,
+  "khiemdoan": 51394,
+  "archives": {
+   "minhngoc": 15394,
+   "xoso": 51394,
+   "daiphat": 51394
+  },
+  "verdict": "khiemdoan=51394",
+  "votes": 2,
+  "province": "Hà Nội"
+ },
+ "2011-04-24": {
+  "field": "prize1",
+  "n_fields": 1,
+  "daiduong": 78773,
+  "khiemdoan": 58773,
+  "archives": {
+   "minhngoc": 78773,
+   "xoso": 58773,
+   "daiphat": 58773
+  },
+  "verdict": "khiemdoan=58773",
+  "votes": 2,
+  "province": "Thái Bình"
+ },
+ "2011-06-01": {
+  "field": "prize3_2",
+  "n_fields": 1,
+  "daiduong": 52533,
+  "khiemdoan": 32533,
+  "archives": {
+   "minhngoc": 52533,
+   "xoso": 32533,
+   "daiphat": 32533
+  },
+  "verdict": "khiemdoan=32533",
+  "votes": 2,
+  "province": "Bắc Ninh"
+ },
+ "2013-08-03": {
+  "field": "prize3_1",
+  "n_fields": 1,
+  "daiduong": 30300,
+  "khiemdoan": 31300,
+  "archives": {
+   "minhngoc": 30300,
+   "xoso": 31300,
+   "daiphat": 31300
+  },
+  "verdict": "khiemdoan=31300",
+  "votes": 2,
+  "province": "Nam Định"
+ },
+ "2014-07-05": {
+  "field": "prize4_1",
+  "n_fields": 1,
+  "daiduong": 8942,
+  "khiemdoan": 9842,
+  "archives": {
+   "minhngoc": 8942,
+   "xoso": 9842,
+   "daiphat": 9842
+  },
+  "verdict": "khiemdoan=9842",
+  "votes": 2,
+  "province": "Nam Định"
+ },
+ "2014-08-08": {
+  "field": "prize3_2",
+  "n_fields": 1,
+  "daiduong": 21056,
+  "khiemdoan": 51056,
+  "archives": {
+   "minhngoc": 21056,
+   "xoso": 51056,
+   "daiphat": 51056
+  },
+  "verdict": "khiemdoan=51056",
+  "votes": 2,
+  "province": "Hải Phòng"
+ },
+ "2015-03-16": {
+  "field": "prize6_3",
+  "n_fields": 1,
+  "daiduong": 770,
+  "khiemdoan": 270,
+  "archives": {
+   "minhngoc": 770,
+   "xoso": 270,
+   "daiphat": 270
+  },
+  "verdict": "khiemdoan=270",
+  "votes": 2,
+  "province": "Hà Nội"
+ },
+ "2015-11-02": {
+  "field": "prize2_1",
+  "n_fields": 1,
+  "daiduong": 46833,
+  "khiemdoan": 48633,
+  "archives": {
+   "minhngoc": 46833,
+   "xoso": 48633,
+   "daiphat": 48633
+  },
+  "verdict": "khiemdoan=48633",
+  "votes": 2,
+  "province": "Hà Nội"
+ }
+}
