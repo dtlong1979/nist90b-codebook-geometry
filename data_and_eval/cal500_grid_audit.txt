@@ -1,0 +1,12 @@
+GRID c0=0.25 gm=2.0 Q=53 mean_cal500=0.902896 min_cal500=0.891151
+GRID c0=0.25 gm=2.5 Q=201 mean_cal500=0.942402 min_cal500=0.930649
+GRID c0=0.25 gm=3.0 Q=766 mean_cal500=0.967581 min_cal500=0.959756
+GRID c0=0.30 gm=2.0 Q=63 mean_cal500=0.902896 min_cal500=0.891151
+GRID c0=0.30 gm=2.5 Q=241 mean_cal500=0.942402 min_cal500=0.930649
+GRID c0=0.30 gm=3.0 Q=919 mean_cal500=0.967581 min_cal500=0.959756
+GRID c0=0.32 gm=2.0 Q=67 mean_cal500=0.902918 min_cal500=0.891151
+GRID c0=0.32 gm=2.5 Q=257 mean_cal500=0.952352 min_cal500=0.930649
+GRID c0=0.32 gm=3.0 Q=980 mean_cal500=0.967581 min_cal500=0.959756
+GRID c0=0.35 gm=2.0 Q=74 mean_cal500=0.921397 min_cal500=0.891151
+GRID c0=0.35 gm=2.5 Q=281 mean_cal500=0.956469 min_cal500=0.945435
+GRID c0=0.35 gm=3.0 Q=1072 mean_cal500=0.967581 min_cal500=0.959756

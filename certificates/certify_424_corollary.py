@@ -20,7 +20,7 @@ from mpmath import iv
 
 iv.dps = 35  # 35 decimal digits (~116-bit outward-rounded interval endpoints)
 
-WORK = os.environ.get('NIST90B_WORK', '.')
+WORK = os.environ.get('NIST90B_WORK', os.path.dirname(os.path.abspath(__file__)))
 
 IV_LN2 = iv.log(iv.mpf(2))
 _LOG2_CACHE = {1: iv.mpf(0)}

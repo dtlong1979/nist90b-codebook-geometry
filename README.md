@@ -1,54 +1,55 @@
-# Boolean Codebook Geometry, Tuple Clustering, and Periodic Blind Spots in NIST SP 800-90B Min-Entropy Assessment
+# Block and Phase Alignment Mismatch in NIST SP 800-90B Dual Min-Entropy Assessment
 
 **Author:** Tuan Long Dinh (Faculty of Information Technology, Hanoi Open University, Vietnam · ORCID: [0009-0005-0752-8531](https://orcid.org/0009-0005-0752-8531))
 
-Self-contained reproducibility repository accompanying the manuscript *"Boolean Codebook Geometry, Tuple Clustering, and Periodic Blind Spots in NIST SP 800-90B Min-Entropy Assessment"*.
+Self-contained reproducibility repository accompanying the manuscript *"Block and Phase Alignment Mismatch in NIST SP 800-90B Dual Min-Entropy Assessment: Boolean Codebook Geometry, Periodic Blind Spots, and a Phase-Disjoint Wrapper"* (**Tables 1–5** and **Appendix A.1–A.4**).
 
 ---
 
 ## Repository Structure
 
-1. **`certificates/` — Arbitrary-Precision Interval-Arithmetic & Series Certificates**
-   - `corollary1_424_certificate.json`: Complete outward-rounded interval-arithmetic certificate (`mpmath.iv`, `dps = 35`) across all `14 + 30 + 126 + 254 = 424` pairs `(w, k)` with `w in {4, 5, 7, 8}` and `2 <= k < 2^w` for **Corollary 1.1**, proving strictly disjoint `[mu_low(C_1), mu_high(C_1)]` and `[mu_low(C_2), mu_high(C_2)]` enclosures (minimum separation gap `1.0837e-4 > 0` at `(w = 8, k = 130)`).
-   - `certify_424_corollary.py`: Standalone verification & regeneration script using exact 64-bit integer dynamic programming over superblocks + exact Jensen concavity tail bounds inside `mpmath.iv`.
-   - `compute_c4_series.py`: Exact degree-4 polynomial survival recursion in `R[eps]/(eps^5)` (`mpmath`, `dps = 50`, `d_max = 6000`), analytic truncation-error bound `|R_{c4,6000}| < 3.43e-35 < 4e-35`, full-series sign-change roots `eps_0^full`, and two-coset `P = 8` orbit limits (**Proposition 2**, **Appendix B.1**, **Table 7**).
-   - `all_8008_codebooks.json`, `v5_theory.json`: Complete catalog of all `C(16, 10) = 8,008` 4-bit decimal codebooks and superblock theoretical limits.
+1. **`certificates/` — Arbitrary-Precision Interval-Arithmetic & Series Certificates (Appendix A.1)**
+   - `corollary1_424_certificate.json`: Outward-rounded interval-arithmetic certificate (`mpmath.iv`, `dps = 35`) across all `424` pairs `(w, k)` with `w in {4, 5, 7, 8}` and `2 <= k <= 2^w - 1` (**Corollary 1.1**, minimum codebook separation gap `0.000108` at `(w = 8, k = 130)` and `0.000543` at `(w = 8, k = 255)`), plus `k255_uniform_comparison` certifying `mu_inf(C_nat) - F(1/64) in [0.00024953519, 0.00024953522] > 0` (**Proposition 1(b)**).
+   - `certify_424_corollary.py`: Standalone regeneration script using 64-bit integer dynamic programming (`msym = 6 // gcd(w, 6)`, `T = w // gcd(w, 6)`) and Jensen concavity tail bounds inside `mpmath.iv`.
+   - `compute_c4_series.py`: Truncated polynomial survival recursion in `R[delta]/(delta^5)` (`mpmath`, `dps = 50`, `d_max = 6000`) verifying **Proposition 2(1)** (`c_2 = +0.6563`, root `delta_0 = 0.1368` on two-pair `P = 5`).
+   - `all_8008_codebooks.json`, `v5_theory.json`: Complete catalog of all `C(16, 10) = 8,008` 4-bit decimal subsets and theoretical superblock constants (`Theorem 1`).
 
-2. **`code/` & `Dockerfile` — C++17 Reference Harness, `CAMC`, `PB-tTuple`, and Docker Execution**
-   - `Dockerfile`: Reproducible Ubuntu 22.04 build compiling official NIST `SP800-90B_EntropyAssessment` tag `v1.1.8` (`ea_non_iid`, `ea_iid`) alongside `g++ -O3 -std=c++17` and OpenSSL `libcrypto`.
-   - `v5_suite.cpp`, `v6_supp.cpp`: C++17 implementations of 64-bit domain-separated SHA-256 CTR stream generation, `CAMC`, `PB-tTuple` (`i_max = 24`), and stationary/fixed-phase periodic test harnesses.
-   - `run_v5_docker.sh` .. `run_v8_docker.sh`, `run_fifo_j6.sh`, `make_v5_jobs.py` .. `make_v8_jobs.py`: Batch execution scripts for all 3,292 `ea_non_iid` v1.1.8 runs.
-   - `bench_ea_cpp.sh`, `bench_runtime_jcen.sh`: Single-threaded C++ runtime benchmarks (`Section 4.3`).
-   - `test_joint_ttuple_v6.py`, `analyze_and_plot_v5.py`, `analyze_and_plot_v7.py`, `analyze_and_plot_v8.py`, `regen_fig1_only.py`: Statistical calibration (`Beran` balanced common marginal-quantile rules `Sc`, `Q10`, `Q11`), Pólya–Aeppli stopping-domain audit (`35 <= C_t <= 68`), and Figure 1–Figure 4 generation.
-   - `prep_xsmb_v5.py`, `prep_xsmb_order_sens.py`: Archival multi-channel sequence preparation and order-sensitivity checks (**Appendix A**).
+2. **`code/` & `Dockerfile` — C++17 Harness, SOTA Baselines (`Kim-Rényi2`, `Woo-GenLRS`), Non-Sequential `PB-tTuple` (`i <= 18`), and Plotting**
+   - `Dockerfile`: Reproducible container building official NIST `SP800-90B_EntropyAssessment` tag `v1.1.8` (`ea_non_iid`, `ea_iid`) alongside `g++ -O3 -fopenmp -std=c++17`, `libdivsufsort`, and `libcrypto`.
+   - `v11_killshots.cpp` & `v11_r2_supp.cpp`: Reference implementations of `Kim-Rényi2` (Kim, Guyot & Kim, *IEEE TIFS* 2021), `Woo-GenLRS` (`alpha = 2, 6`; Woo et al., *IEEE TIFS* 2023), offline diagnostic `CAMC`, and the **non-sequential phase-disjoint wrapper `run_pb_nonseq` (`i in {1..18}`, `K^i <= 2^18`, without premature `break`)** under both `Q(L)` and parameter-free `PB-Chernoff` gates (**Tables 1–5**, **Appendix A.3–A.4**).
+   - `run_v11_docker.sh`, `run_v11_r2_docker.sh`, `run_v11_2_docker.sh`: Automated Docker execution scripts for SOTA reproduction, `Cal-500` grid audit, `w = 4` width-widening embeddings (`k in {3, 5, 6}`), and stationary periodic horizon sweeps (`P in {3, 5, 7, 8, 11, 13, 17}`).
+   - `analyze_v11_results.py`, `fix_emb_camc.py`, `plot_v11_figures.py`: Deterministic aggregation producing `data_and_eval/v11_metrics_summary.json` (**Tables 1–5** and **Table A.1**) and `174 mm` (`sn-jnl` print width) **Figures 1–4**.
+   - Legacy `v5_suite.cpp` / `v6_supp.cpp` are retained in `code/` for historical archive compatibility.
 
-3. **`data_and_eval/` — Archived OS-RNG Streams, Per-Seed Evaluation Tables, and Audit Logs**
-   - `osrng100_packed.bin` & `osrng100_sha256.txt`: Frozen binary archive of 100 `/dev/urandom` streams at `L = 2,025,216` bits (`SHA-256: b6c61ff0a5e123ba9c26241f2173e1ca16b1a1e2c735cbbbce75ef732d026143`).
-   - `all_v5_eval.csv` .. `all_v8_eval.csv`, `v6_mc500_pb.csv`: Per-seed evaluation outputs across the 3,292 runs.
-   - `v7_ttuple_terminal_audit.csv`: Direct 1,600-stream `SAalgs32` suffix-array stopping-order audit (`Section 4.1`).
-   - `v6_ttuple_bench.txt`: Recorded single-threaded benchmark log.
-   - `xsmb_2005_2026.csv` & `arbitration_final.json`: Reconciled 7,884-draw archival dataset and arbitration log (**Appendix A**).
+3. **`data_and_eval/` — Evaluation Outputs, SOTA Reproduction Logs, and Archived Datasets**
+   - `all_v11_eval.csv`, `all_v11_r2_eval.csv`, `v11_metrics_summary.json`: Complete per-stream evaluation outputs and aggregated metrics for **Tables 1–5** and **Table A.1**.
+   - `sota_repro_and_bench.json` & `cal500_grid_audit.txt`: Kim (2021) Table IV & Woo (2023) Sec. V reproduction logs, single-threaded C++ timing (`12th Gen Intel Core i7-12700`, `g++ 15.2.0 -O3 -std=c++17`), and 12-point `Cal-500` threshold grid audit (**Section 4.3**, **Appendix A.3**).
+   - `osrng100_packed.bin` & `osrng100_sha256.txt`: Archived 100 `/dev/urandom` streams (`L = 2,025,216` bits).
+   - `v7_ttuple_terminal_audit.csv`: 1,600-stream `SAalgs32` terminal stopping-count audit (**Lemma 1**, **Figure 2b**).
+   - `xsmb_2005_2026.csv` & `arbitration_final.json`: Compiled 7,884-draw (`843,588` decimal digits, 2005–2026) auxiliary mechanical 10-ball dataset (**Section 5.4**, **Table 5**). Raw Xilinx Spartan-6 FPGA TRNG traces (`golden_reference.bin`, `data_under_attack.bin`) are publicly archived by Yang et al. at Zenodo (`https://doi.org/10.5281/zenodo.154484`).
 
-4. **`figures/` — Publication Figures**
-   - `fig1_encoding_penalty.{pdf,png}` .. `fig4_xsmb_case_study.{pdf,png}`.
+4. **`figures/` — `174 mm` Publication Figures (Vector PDF + 600-DPI PNG)**
+   - `fig1_codebook_geometry.{pdf,png}` .. `fig4_fpga_window_profiles.{pdf,png}`.
 
 ---
 
-## Quick Verification Commands
+## Reproducing Tables 1–5 and Appendix A
 
 ```bash
-# 1. Verify SHA-256 digest of the 100 archived /dev/urandom streams:
-sha256sum data_and_eval/osrng100_packed.bin
-cat data_and_eval/osrng100_sha256.txt
+# 1. Build the official NIST SP 800-90B v1.1.8 + C++17 OpenMP container:
+docker build -t nist90b:built .
 
-# 2. Re-run the outward-rounded mpmath.iv certificate for all 424 pairs in Corollary 1.1:
+# 2. Run SOTA Table IV / Sec. V reproductions, non-sequential (i <= 18) invariance check,
+#    w = 4 LUT embeddings (k = 3, 5, 6), and periodic horizon sweeps (P = 11, 13, 17):
+docker run --rm -v "$PWD":/v11_work nist90b:built bash /v11_work/code/run_v11_r2_docker.sh
+docker run --rm -v "$PWD":/v11_work nist90b:built bash /v11_work/code/run_v11_2_docker.sh
+
+# 3. Re-verify the 424-pair & k = 255 outward-rounded mpmath.iv certificates:
 NIST90B_WORK=./certificates python3 certificates/certify_424_corollary.py
 
-# 3. Recompute exact Q_P(a), c_4(a), truncation bound |R_{c4,6000}| < 4e-35, and Table 7:
-python3 certificates/compute_c4_series.py
-
-# 4. Build the official NIST SP 800-90B v1.1.8 Docker environment:
-docker build -t nist90b-repro .
+# 4. Regenerate v11_metrics_summary.json (Tables 1-5 & Table A.1) and 174 mm Figures 1-4:
+python3 code/analyze_v11_results.py
+python3 code/plot_v11_figures.py
 ```
 
 ## License

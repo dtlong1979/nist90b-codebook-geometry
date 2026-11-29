@@ -1,0 +1,31 @@
+{
+  "kim2021_table4_repro": [
+    {"p": 0.1, "h_true": 0.1520, "mean_comp": 0.0865, "mse_comp": 0.0043, "mpe_comp": 43.11, "mean_kim": 0.1439, "mse_kim": 0.0001, "mpe_kim": 5.31},
+    {"p": 0.2, "h_true": 0.3219, "mean_comp": 0.1881, "mse_comp": 0.0179, "mpe_comp": 41.57, "mean_kim": 0.2869, "mse_kim": 0.0012, "mpe_kim": 10.88},
+    {"p": 0.3, "h_true": 0.5146, "mean_comp": 0.3235, "mse_comp": 0.0365, "mpe_comp": 37.14, "mean_kim": 0.4320, "mse_kim": 0.0068, "mpe_kim": 16.05},
+    {"p": 0.4, "h_true": 0.7370, "mean_comp": 0.5285, "mse_comp": 0.0434, "mpe_comp": 28.28, "mean_kim": 0.6007, "mse_kim": 0.0186, "mpe_kim": 18.49},
+    {"p": 0.5, "h_true": 1.0000, "mean_comp": 0.9012, "mse_comp": 0.0102, "mpe_comp": 9.88, "mean_kim": 0.8261, "mse_kim": 0.0314, "mpe_kim": 17.39}
+  ],
+  "woo2023_sec5_repro": [
+    {"source": "BMS", "p": 0.1, "h_true": 0.1520, "mean_a2": 0.1451, "var_a2": 0.000104, "mean_a6": 0.1505, "var_a6": 0.000230},
+    {"source": "BMS", "p": 0.2, "h_true": 0.3219, "mean_a2": 0.3059, "var_a2": 0.000313, "mean_a6": 0.3163, "var_a6": 0.000543},
+    {"source": "BMS", "p": 0.3, "h_true": 0.5146, "mean_a2": 0.4930, "var_a2": 0.000462, "mean_a6": 0.5078, "var_a6": 0.000630},
+    {"source": "BMS", "p": 0.4, "h_true": 0.7370, "mean_a2": 0.6895, "var_a2": 0.002486, "mean_a6": 0.7167, "var_a6": 0.000636},
+    {"source": "BMS", "p": 0.5, "h_true": 1.0000, "mean_a2": 0.8749, "var_a2": 0.008893, "mean_a6": 0.9471, "var_a6": 0.001541},
+    {"source": "Markov1", "p": 0.1, "h_true": 0.1520, "mean_a2": 0.1478, "var_a2": 0.000121, "mean_a6": 0.1523, "var_a6": 0.000238},
+    {"source": "Markov1", "p": 0.2, "h_true": 0.3219, "mean_a2": 0.3122, "var_a2": 0.000325, "mean_a6": 0.3175, "var_a6": 0.000827},
+    {"source": "Markov1", "p": 0.3, "h_true": 0.5146, "mean_a2": 0.4958, "var_a2": 0.000595, "mean_a6": 0.5030, "var_a6": 0.001556},
+    {"source": "Markov1", "p": 0.4, "h_true": 0.7370, "mean_a2": 0.6961, "var_a2": 0.002375, "mean_a6": 0.7211, "var_a6": 0.000882},
+    {"source": "Markov1", "p": 0.5, "h_true": 1.0000, "mean_a2": 0.8748, "var_a2": 0.008538, "mean_a6": 0.9436, "var_a6": 0.001652}
+  ],
+  "runtime_ms_L2025216": {
+    "Compression": 615.00,
+    "Kim_Renyi2": 1.80,
+    "Woo_GenLRS": 594.48,
+    "PB_QL_seq": 82.64,
+    "PB_Chernoff_seq": 112.95,
+    "PB_QL_nonseq18": 326.38,
+    "PB_Chernoff_nonseq18": 270.01,
+    "sink": 63.7424
+  }
+}
