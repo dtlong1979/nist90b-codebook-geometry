@@ -1,22 +1,17 @@
 # -*- coding: utf-8 -*-
-"""Compute exact CAMC (with true k_decl = k and exact m_eff(cw, 4)) for k in {3, 5, 6} w=4 embeddings."""
+"""Portable standalone verification of exact k-normalized CAMC for w=4 embeddings (k in {3, 5, 6})."""
+from __future__ import annotations
+
 import hashlib
 import json
 import math
-import struct
-import sys
 from pathlib import Path
 import numpy as np
 
-BRAIN = Path(r'C:\Users\SingPC\.gemini\antigravity\brain\a8d519cd-8b60-4167-bff8-d6bb7e641f54')
-V5    = BRAIN / 'scratch' / 'v5_work'
-V11   = BRAIN / 'scratch' / 'v11_work'
-sys.path.insert(0, str(V5))
-import precompute_v5_theory as p5
-
+REPO = Path(__file__).resolve().parent.parent
 ZALPHA = 2.5758293035489008
 
-# Exact G(z, d=1000, num_blocks=666666) matching v5_suite.cpp
+
 def G_exact(z: float, d: int, num_blocks: int) -> float:
     v = num_blocks - d
     bterm = 1.0 - z
@@ -30,6 +25,7 @@ def G_exact(z: float, d: int, num_blocks: int) -> float:
     ai_tot = float(np.sum(ai))
     return (1.0 / v) * z * (z * first_sum + (ai_tot - ad1))
 
+
 def gen_mod_stream_py(k: int, seed: int, L: int, lut: list[int]) -> np.ndarray:
     limit = 256 - (256 % k)
     out = np.empty(L, dtype=np.uint8)
@@ -37,9 +33,8 @@ def gen_mod_stream_py(k: int, seed: int, L: int, lut: list[int]) -> np.ndarray:
     written = 0
     prefix = f"XSKT-90B-V3-MOD-{k}|{seed}|"
     while written < L:
-        msg = (prefix + str(ctr)).encode('ascii')
+        dig = hashlib.sha256((prefix + str(ctr)).encode("ascii")).digest()
         ctr += 1
-        dig = hashlib.sha256(msg).digest()
         for b in dig:
             if b < limit:
                 out[written] = lut[b % k]
@@ -48,17 +43,16 @@ def gen_mod_stream_py(k: int, seed: int, L: int, lut: list[int]) -> np.ndarray:
                     break
     return out
 
+
 def run_camc_exact_py(sym: np.ndarray, k_decl: int, meff: float) -> float:
-    # Unpack MSB-first 4 bits -> 4*L bits -> 6-bit blocks
-    b0 = (sym >> 3) & 1
-    b1 = (sym >> 2) & 1
-    b2 = (sym >> 1) & 1
-    b3 = sym & 1
     bits = np.empty(len(sym) * 4, dtype=np.uint8)
-    bits[0::4] = b0; bits[1::4] = b1; bits[2::4] = b2; bits[3::4] = b3
+    bits[0::4] = (sym >> 3) & 1
+    bits[1::4] = (sym >> 2) & 1
+    bits[2::4] = (sym >> 1) & 1
+    bits[3::4] = sym & 1
     nb = len(bits) // 6
     b6 = bits[:nb * 6].reshape(nb, 6)
-    blks = (b6[:,0]<<5) | (b6[:,1]<<4) | (b6[:,2]<<3) | (b6[:,3]<<2) | (b6[:,4]<<1) | b6[:,5]
+    blks = (b6[:, 0] << 5) | (b6[:, 1] << 4) | (b6[:, 2] << 3) | (b6[:, 3] << 2) | (b6[:, 4] << 1) | b6[:, 5]
 
     d = 1000
     last_pos = np.zeros(64, dtype=np.int64)
@@ -89,19 +83,9 @@ def run_camc_exact_py(sym: np.ndarray, k_decl: int, meff: float) -> float:
     p_star = 0.5 * (lo + hi)
     return min(cap_sym, (cap_sym / math.log2(meff)) * (-math.log2(p_star)))
 
-summary = json.loads((V11 / 'v11_metrics_summary.json').read_text(encoding='utf-8'))
-specs = [
-    (3, [1, 6, 11]),
-    (5, [1, 4, 9, 11, 14]),
-    (6, [3, 4, 6, 9, 11, 12]),
-]
-for idx, (k, cw) in enumerate(specs):
-    mu = p5.exact_mu_codebook(cw, 4)
-    meff = p5.find_meff(mu, k, 4)
-    camcs = [run_camc_exact_py(gen_mod_stream_py(k, s, 1000000, cw), k, meff) for s in range(10)]
-    cm = round(float(np.mean(camcs)), 4)
-    summary['table1_w4_embeddings'][idx]['meff'] = round(meff, 2)
-    summary['table1_w4_embeddings'][idx]['camc_mean'] = cm
-    print(f"k={k} w=4 {cw}: exact m_eff={meff:.4f} -> CAMC={cm:.4f} +/- {np.std(camcs, ddof=1):.4f}")
 
-(V11 / 'v11_metrics_summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding='utf-8')
+if __name__ == "__main__":
+    specs = [(3, [1, 6, 11], 19.156978), (5, [1, 4, 9, 11, 14], 32.825321), (6, [3, 4, 6, 9, 11, 12], 39.213334)]
+    for k, cw, meff in specs:
+        camcs = [run_camc_exact_py(gen_mod_stream_py(k, s, 1000000, cw), k, meff) for s in range(10)]
+        print(f"k={k} w=4 {cw}: m_eff={meff:.4f} -> CAMC={np.mean(camcs):.4f} +/- {np.std(camcs, ddof=1):.4f}")

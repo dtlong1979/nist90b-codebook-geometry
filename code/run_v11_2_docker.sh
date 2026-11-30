@@ -1,20 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-EA_NI="/SP800-90B_EntropyAssessment/cpp/ea_non_iid"
-OUT="/v11_work/out"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+EA_NI="${EA_NI:-/SP800-90B_EntropyAssessment/cpp/ea_non_iid}"
+OUT="$REPO_DIR/data_and_eval"
 mkdir -p "$OUT/json_ni" "$OUT/r2_p13_parts"
 
-echo "=== COMPRESSION_TEST.H FINITE-SAMPLE G(z, d, N_B) ==="
-sed -n '120,165p' /SP800-90B_EntropyAssessment/cpp/non_iid/compression_test.h || true
-echo "=== NON_IID_MAIN.CPP CLI K=2 & H_SUBMITTER ==="
-sed -n '425,460p' /SP800-90B_EntropyAssessment/cpp/non_iid_main.cpp || true
-
-sed 's/^int main(/int v11_orig_main(/' /v11_work/v11_killshots.cpp > /tmp/v11_killshots_lib.cpp
-
-cat > /tmp/v11_2_grid.cpp << 'EOF'
+cat > /tmp/v11_2_grid.cpp << EOF
 #include <omp.h>
-#include "/tmp/v11_killshots_lib.cpp"
+#define main v11_orig_main
+#include "$REPO_DIR/code/v11_killshots.cpp"
+#undef main
 
 static double run_pb_custom_q(const uint8_t* s, long n, long Q_gate) {
     double p_u_max = -1.0;
@@ -95,7 +91,7 @@ g++ -O3 -fopenmp -std=c++17 /tmp/v11_2_grid.cpp -o /tmp/v11_2_grid -ldivsufsort 
 OMP_NUM_THREADS=16 /tmp/v11_2_grid > "$OUT/cal500_grid_audit.txt"
 cat "$OUT/cal500_grid_audit.txt"
 
-g++ -O3 -fopenmp -std=c++17 /v11_work/v11_r2_supp.cpp -o /tmp/v11_r2_supp -ldivsufsort -lcrypto
+g++ -O3 -fopenmp -std=c++17 "$REPO_DIR/code/v11_r2_supp.cpp" -o /tmp/v11_r2_supp -ldivsufsort -lcrypto
 
 export OMP_NUM_THREADS=1
 run_r2_extra() {
@@ -120,9 +116,30 @@ export EA_NI OUT
         echo "r2_stat_p13_6p06_s${s2}|gen_stat_odd 13 0.06 ${s} 2025216|1|2|64.000000"
         echo "r2_stat_p13_6p10_s${s2}|gen_stat_odd 13 0.10 ${s} 2025216|1|2|64.000000"
     done
+    for s in $(seq 0 9); do
+        echo "r2_emb_k3_w4_s${s}|gen_embed_w4 3 ${s} 1000000|4|3|19.156978"
+        echo "r2_emb_k5_w4_s${s}|gen_embed_w4 5 ${s} 1000000|4|5|32.825321"
+        echo "r2_emb_k6_w4_s${s}|gen_embed_w4 6 ${s} 1000000|4|6|39.213334"
+    done
 } | xargs -P 16 -I {} bash -c 'run_r2_extra "$@"' _ "{}"
 
-cat "$OUT"/r2_p13_parts/*.csv > "$OUT/p11_p13_extra.csv"
+python3 - "$OUT" << 'PYEOF'
+import sys
+from pathlib import Path
+out = Path(sys.argv[1])
+main_csv = out / "all_v11_r2_eval.csv"
+hdr = "tag,L,w,k_decl,k_obs,h_std_bs,h_camc_sym,h_kim_bs,woo_sym_a2,woo_sym_a6,woo_bit_a2,woo_bit_a6,pb_seq_sym,t_pb_seq_sym,pb_seq_bit,t_pb_seq_bit,pbc_seq_sym,t_pbc_seq_sym,pbc_seq_bit,t_pbc_seq_bit,pb_ns_sym,t_pb_ns_sym,pb_ns_bit,t_pb_ns_bit,pbc_ns_sym,t_pbc_ns_sym,pbc_ns_bit,t_pbc_ns_bit"
+rows = {}
+if main_csv.exists():
+    for ln in main_csv.read_text(encoding="utf-8").splitlines()[1:]:
+        if ln.strip():
+            rows[ln.split(",")[0]] = ln
+for pf in sorted((out / "r2_p13_parts").glob("*.csv")):
+    for ln in pf.read_text(encoding="utf-8").splitlines():
+        if ln.strip():
+            rows[ln.split(",")[0]] = ln
+main_csv.write_text("\n".join([hdr] + list(rows.values())) + "\n", encoding="utf-8")
+print(f"Merged into {main_csv} ({len(rows)} unique rows)")
+PYEOF
 rm -rf "$OUT/r2_p13_parts"
-wc -l "$OUT/p11_p13_extra.csv"
-echo "ALL V11.2 EXTRA DOCKER JOBS COMPLETED!"
+echo "ALL V11.3 EXTRA & EMBEDDING JOBS COMPLETED!"

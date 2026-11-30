@@ -169,6 +169,33 @@ def certified_iv_mu(cw, w, max_M=350):
     hi_f64 = math.nextafter(float(tot_iv.b), math.inf)
     return tot_iv, lo_f64, hi_f64, max_tail_width
 
+
+def compute_k255_uniform_comparison(pairs_list):
+    one_m_z = iv.mpf(63) / iv.mpf(64)
+    z_iv = iv.mpf(1) / iv.mpf(64)
+    s = one_m_z
+    p = one_m_z
+    for n in range(2, 5001):
+        p *= one_m_z
+        c = iv.log(1 - iv.mpf(1) / (n * n)) / IV_LN2
+        s += c * p
+    c_min = iv.log(1 - iv.mpf(1) / (5001 * 5001)) / IV_LN2
+    rem_geom = (one_m_z ** 5001) / z_iv
+    F_unif_iv = 64 * (s + iv.mpf([(c_min * rem_geom).a, 0]))
+    rec255 = next(r for r in pairs_list if r['w'] == 8 and r['k'] == 255)
+    lo_s = rec255['mu1_interval_str'][0].strip('[]').split(',')[0].strip()
+    hi_s = rec255['mu1_interval_str'][1].strip('[]').split(',')[1].strip()
+    mu1_iv = iv.mpf([iv.mpf(lo_s).a, iv.mpf(hi_s).b])
+    diff_iv = mu1_iv - F_unif_iv
+    return {
+        'w': 8, 'k': 255, 'codebook': 'natural_{0..254}',
+        'method': 'exact_int_dp_mpmath_iv_dps35_jensen_tail',
+        'F_unif_1_over_64_interval_str': [str(F_unif_iv.a), str(F_unif_iv.b)],
+        'mu_nat_255_minus_F_unif_interval_str': [str(diff_iv.a), str(diff_iv.b)],
+        'mu_nat_255_minus_F_unif_f64_outward': [float(diff_iv.a), float(diff_iv.b)],
+        'strict_over_uniform_gap': float(diff_iv.a),
+    }
+
 def main():
     old_path = os.path.join(WORK, "corollary1_424_certificate.json")
     prev_map = {}

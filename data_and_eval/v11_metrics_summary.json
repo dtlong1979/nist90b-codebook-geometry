@@ -417,6 +417,7 @@
       "k": 3,
       "w": 4,
       "cw": "{1,6,11}",
+      "meff": 19.16,
       "h_true": 1.585,
       "h_thm1": 0.7053,
       "hi_mean": 0.7045,
@@ -426,13 +427,13 @@
       "gain_over_wmin_pct": 53.1,
       "w_kim_mean": 4.0,
       "woo6_dual_mean": 1.4584,
-      "camc_mean": 1.4706,
-      "meff": 19.16
+      "camc_mean": 1.4706
     },
     {
       "k": 5,
       "w": 4,
       "cw": "{1,4,9,11,14}",
+      "meff": 32.83,
       "h_true": 2.3219,
       "h_thm1": 1.0878,
       "hi_mean": 1.0856,
@@ -442,13 +443,13 @@
       "gain_over_wmin_pct": 67.3,
       "w_kim_mean": 4.0,
       "woo6_dual_mean": 2.1077,
-      "camc_mean": 2.1076,
-      "meff": 32.83
+      "camc_mean": 2.1076
     },
     {
       "k": 6,
       "w": 4,
       "cw": "{3,4,6,9,11,12}",
+      "meff": 39.21,
       "h_true": 2.585,
       "h_thm1": 1.285,
       "hi_mean": 1.2823,
@@ -458,8 +459,7 @@
       "gain_over_wmin_pct": 44.9,
       "w_kim_mean": 4.0,
       "woo6_dual_mean": 2.3753,
-      "camc_mean": 2.3328,
-      "meff": 39.21
+      "camc_mean": 2.3328
     }
   ],
   "all_30_alphabets": [

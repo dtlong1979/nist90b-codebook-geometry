@@ -21,7 +21,7 @@
 #include <openssl/sha.h>
 
 #define main v5_orig_main
-#include "/v5_work/v5_suite.cpp"
+#include "v5_suite.cpp"
 #undef main
 
 // ============================================================================

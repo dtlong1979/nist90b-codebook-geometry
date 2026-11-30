@@ -3,7 +3,9 @@
 #include <chrono>
 #include <omp.h>
 
-#include "/tmp/v11_killshots_lib.cpp"
+#define main v11_orig_main
+#include "v11_killshots.cpp"
+#undef main
 
 // Non-sequential Phase-Block scan across all i in 1..18 with K^i <= 262,144 and m >= Q_gate:
 // Eliminates premature `break` at coprime i < P (capturing P=11, 13 and directly testing i=17)
@@ -113,7 +115,8 @@ int main(int argc, char** argv) {
         }
 
         const size_t nbytes = L / 8ULL;
-        FILE* fp = std::fopen("/v5_work/out/osrng100_packed.bin", "rb");
+        const char* os_path = (argc > 2) ? argv[2] : "data_and_eval/osrng100_packed.bin";
+        FILE* fp = std::fopen(os_path, "rb");
         assert(fp != nullptr);
         std::vector<uint8_t> all_os(100 * nbytes);
         size_t nr = std::fread(all_os.data(), 1, all_os.size(), fp);

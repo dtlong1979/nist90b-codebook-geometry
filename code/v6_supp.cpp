@@ -12,7 +12,7 @@
 #include <openssl/sha.h>
 
 #define main v5_orig_main
-#include "/work/v5_suite.cpp"
+#include "v5_suite.cpp"
 #undef main
 
 // Generate XSMB 27-prize draw stream with EXACT within-tier no-duplicate re-draw rule!

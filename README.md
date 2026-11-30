@@ -41,13 +41,16 @@ docker build -t nist90b:built .
 
 # 2. Run SOTA Table IV / Sec. V reproductions, non-sequential (i <= 18) invariance check,
 #    w = 4 LUT embeddings (k = 3, 5, 6), and periodic horizon sweeps (P = 11, 13, 17):
-docker run --rm -v "$PWD":/v11_work nist90b:built bash /v11_work/code/run_v11_r2_docker.sh
-docker run --rm -v "$PWD":/v11_work nist90b:built bash /v11_work/code/run_v11_2_docker.sh
+docker run --rm -v "$PWD":/repo nist90b:built bash /repo/code/run_v11_r2_docker.sh
+docker run --rm -v "$PWD":/repo nist90b:built bash /repo/code/run_v11_2_docker.sh
 
 # 3. Re-verify the 424-pair & k = 255 outward-rounded mpmath.iv certificates:
 NIST90B_WORK=./certificates python3 certificates/certify_424_corollary.py
 
-# 4. Regenerate v11_metrics_summary.json (Tables 1-5 & Table A.1) and 174 mm Figures 1-4:
+# 4. Recompute series coefficients c_2, c_4 across P in {5, 7, 8, 11, 13} (Proposition 2):
+python3 certificates/compute_c4_series.py
+
+# 5. Regenerate v11_metrics_summary.json (Tables 1-5 & Table A.1) and 174 mm Figures 1-4 from clean clone:
 python3 code/analyze_v11_results.py
 python3 code/plot_v11_figures.py
 ```

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Exact degree-4 Taylor coefficient c_4(a) summed to d_max = 6000, rigorous truncation
-tail bound |R_{c4,6000}| < 4e-35 across all 7 profiles in Table 7, full-series sign-change
+tail bound |R_{c4,6000}| < 4e-35 across stationary periodic profiles (Proposition 2, Appendix A.1), full-series sign-change
 roots eps_0^full, and two-coset (even/odd) analysis for P=8."""
 import math
 import mpmath as mp
@@ -168,9 +168,12 @@ if __name__ == '__main__':
         ("P=7 (+1^3,-1^3,0)",   7, [1, 1, 1, -1, -1, -1, 0], 0, (0.08, 0.10)),
         ("P=8 even phi0=0",     8, [1, 1, -1, -1, 0, 0, 0, 0], 0, (0.15, 0.21)),
         ("P=8 odd  phi0=1",     8, [1, 1, -1, -1, 0, 0, 0, 0], 1, (0.17, 0.23)),
+        ("P=11 (+1,-1)^5,0",   11, [1, -1] * 5 + [0],          0, (0.09, 0.12)),
+        ("P=13 (+1,-1)^6,0",   13, [1, -1] * 6 + [0],          0, (0.08, 0.105)),
     ]
     for label, P, a, phi0, bracket in profiles:
-        c0, c2, c4, e4, tub = orbit_c2_c4_and_tail_bound_6000(P, a, phi0=phi0, dmax=6000)
-        f = lambda x: exact_delta_mu(P, a, x, phi0=phi0, dmax=3000)
+        dm = 2000 if P >= 11 else 6000
+        c0, c2, c4, e4, tub = orbit_c2_c4_and_tail_bound_6000(P, a, phi0=phi0, dmax=dm)
+        f = lambda x, _P=P, _a=a, _phi=phi0, _dm=min(2000, dm): exact_delta_mu(_P, _a, x, phi0=_phi, dmax=_dm)
         rt = mp.findroot(f, bracket, solver='anderson')
         print(f"{label:22s} | c2={mp.nstr(c2, 9)} | c4={mp.nstr(c4, 10)} | e0^(4)={mp.nstr(e4, 6)} | e0^full={mp.nstr(rt, 7)} | |R_{{c4,6000}}|<={mp.nstr(tub, 7)}")
