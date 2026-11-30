@@ -15,8 +15,11 @@ import os
 import numpy as np
 import pandas as pd
 
-CSV_PATH = os.path.join(os.environ.get('NIST90B_ROOT', '.'), 'data\\xsmb_2005_2026.csv')
-OUT_DIR = r'.\inputs'
+REPO_ROOT = os.environ.get('NIST90B_ROOT', os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+CSV_PATH = os.path.join(REPO_ROOT, 'data_and_eval', 'xsmb_2005_2026.csv')
+if not os.path.exists(CSV_PATH):
+    CSV_PATH = os.path.join(REPO_ROOT, 'data', 'xsmb_2005_2026.csv')
+OUT_DIR = os.path.join('.', 'inputs')
 
 OPT_MAP = np.array([0, 1, 2, 3, 5, 6, 7, 10, 14, 15], dtype=np.uint8)
 XS3_MAP = np.arange(3, 13, dtype=np.uint8)

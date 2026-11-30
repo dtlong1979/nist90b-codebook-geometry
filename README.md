@@ -2,7 +2,7 @@
 
 **Author:** Tuan Long Dinh (Faculty of Information Technology, Hanoi Open University, Vietnam · ORCID: [0009-0005-0752-8531](https://orcid.org/0009-0005-0752-8531))
 
-Self-contained reproducibility repository accompanying the manuscript *"Block and Phase Alignment Mismatch in NIST SP 800-90B Dual Min-Entropy Assessment: Boolean Codebook Geometry, Periodic Blind Spots, and a Phase-Disjoint Wrapper"* (**Tables 1–5** and **Appendix A.1–A.4**).
+Self-contained reproducibility repository accompanying the manuscript *"Block and Phase Alignment Mismatch in NIST SP 800-90B Dual Min-Entropy Assessment: Boolean Codebook Geometry, Periodic Blind Spots, and a Phase-Disjoint Wrapper"* (**Tables 1–6** and **Appendix A.1–A.4**).
 
 ---
 
@@ -27,6 +27,7 @@ Self-contained reproducibility repository accompanying the manuscript *"Block an
    - `osrng100_packed.bin` & `osrng100_sha256.txt`: Archived 100 `/dev/urandom` streams (`L = 2,025,216` bits).
    - `v7_ttuple_terminal_audit.csv`: 1,600-stream `SAalgs32` terminal stopping-count audit (**Lemma 1**, **Figure 2b**).
    - `xsmb_2005_2026.csv` & `arbitration_final.json`: Compiled 7,884-draw (`843,588` decimal digits, 2005–2026) auxiliary mechanical 10-ball dataset (**Section 5.4**, **Table 5**). Raw Xilinx Spartan-6 FPGA TRNG traces (`golden_reference.bin`, `data_under_attack.bin`) are publicly archived by Yang et al. at Zenodo (`https://doi.org/10.5281/zenodo.154484`).
+   - `v11_5_conditioning_audit.json` & `v11_5_eval.csv` (generated/verified via `code/run_v11_5_conditioning_audit.py` with `ea_non_iid` + `ea_conditioning -v`): End-to-end vetted `SHA-256` conditioner sizing and `FIPS 140-3 IG D.K Resolution 19 Full Entropy` decision-flip audit (**Section 5.5**, **Table 6**) on independent Intel Cyclone IV/V DC-TRNG raw data (`https://doi.org/10.5281/zenodo.1287612`) and Xilinx Spartan-6 TERO multi-bit oscillation counts (`https://doi.org/10.5281/zenodo.154524`).
 
 4. **`figures/` — `174 mm` Publication Figures (Vector PDF + 600-DPI PNG)**
    - `fig1_codebook_geometry.{pdf,png}` .. `fig4_fpga_window_profiles.{pdf,png}`.
