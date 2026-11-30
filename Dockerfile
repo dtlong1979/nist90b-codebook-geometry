@@ -3,6 +3,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential g++ git ca-certificates \
     libbz2-dev libdivsufsort-dev libjsoncpp-dev libssl-dev \
+    libmpfr-dev libgmp-dev zlib1g-dev \
     python3 python3-pip python3-numpy python3-scipy python3-mpmath python3-matplotlib \
     && rm -rf /var/lib/apt/lists/*
 

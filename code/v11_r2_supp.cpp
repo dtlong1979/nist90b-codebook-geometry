@@ -3,9 +3,8 @@
 #include <chrono>
 #include <omp.h>
 
-#define main v11_orig_main
+#define V11_KILLSHOTS_AS_LIB
 #include "v11_killshots.cpp"
-#undef main
 
 // Non-sequential Phase-Block scan across all i in 1..18 with K^i <= 262,144 and m >= Q_gate:
 // Eliminates premature `break` at coprime i < P (capturing P=11, 13 and directly testing i=17)

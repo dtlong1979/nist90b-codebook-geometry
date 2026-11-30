@@ -425,6 +425,7 @@ static PbTupleRes run_pb_ttuple_chernoff(const uint8_t* seq, long n, int alph_k)
     return res;
 }
 
+#ifndef V11_KILLSHOTS_AS_LIB
 int main(int argc, char** argv) {
     if (argc < 2) return 1;
     std::string cmd = argv[1];
@@ -646,3 +647,4 @@ int main(int argc, char** argv) {
 
     return 1;
 }
+#endif
